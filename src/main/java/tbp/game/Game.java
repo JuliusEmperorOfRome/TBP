@@ -33,7 +33,7 @@ public class Game implements RenderTarget {
             });
         }
 
-        Tileset tileset = new Tileset(Paths.get("res/tiles.png").toAbsolutePath().toString(), Renderer.TILE_SIZE);
+        Tileset tileset = new Tileset("/tiles.png", Renderer.TILE_SIZE);
         return new Renderer.Layer[] {
                 new tbp.layers.Camera(camera, player),
                 new tbp.layers.Background(0.529f, 0.808f, 0.922f),

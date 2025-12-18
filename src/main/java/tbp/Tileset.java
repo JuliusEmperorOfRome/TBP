@@ -1,8 +1,10 @@
 package tbp;
 
 import java.nio.IntBuffer;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 
+import org.lwjgl.BufferUtils;
 import org.lwjgl.system.MemoryStack;
 import static org.lwjgl.system.MemoryStack.stackPush;
 import static org.lwjgl.stb.STBImage.*;
@@ -31,7 +33,11 @@ public class Tileset {
             IntBuffer width = stack.mallocInt(1);
             IntBuffer height = stack.mallocInt(1);
             IntBuffer channels = stack.mallocInt(1);
-            ByteBuffer img = stbi_load(fpath, width, height, channels, 4);
+            byte[] image_data = getClass().getResourceAsStream(fpath).readAllBytes();
+            ByteBuffer image = BufferUtils.createByteBuffer(image_data.length);
+            image.put(image_data);
+            image.flip();
+            ByteBuffer img = stbi_load_from_memory(image, width, height, channels, 4);
             if (img == null) {
                 throw new RuntimeException("Failed to load " + fpath);
             }
@@ -62,6 +68,8 @@ public class Tileset {
             var format = channels.get(0) == 3 ? GL_RGB : GL_RGBA;
             glTexImage2D(GL_TEXTURE_2D, 0, format, width_pixels, height_pixels, 0,
                     format, GL_UNSIGNED_BYTE, img);
+        } catch(IOException e) {
+            throw new RuntimeException("failed to load " + fpath, e);
         }
     }
 

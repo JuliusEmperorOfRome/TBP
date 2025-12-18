@@ -56,7 +56,7 @@ public class Editor implements RenderTarget {
     }
 
     public Layer[] createLayers() {
-        Tileset tileset = new Tileset(Paths.get("res/tiles.png").toAbsolutePath().toString(), Renderer.TILE_SIZE);
+        Tileset tileset = new Tileset("/tiles.png", Renderer.TILE_SIZE);
         var gridmap = new Map() {
             public int getTile(int x, int y) {
                 return (x >= 0 && y >= 0) ? 3 : 0;

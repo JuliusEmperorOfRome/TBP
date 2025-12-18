@@ -23,7 +23,7 @@ public class Timer implements tbp.Renderer.Layer {
     long start;
 
     Timer() {
-        this.digits = new Tileset(Paths.get("res/digits.png").toAbsolutePath().toString(), 38, 66);
+        this.digits = new Tileset("/digits.png", 38, 66);
         int[] frames = new int[] {
                 Tileset.makeTileID(0, 0),
                 Tileset.makeTileID(1, 0),
