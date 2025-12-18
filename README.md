@@ -1,5 +1,9 @@
 # Usage
 
+Create full JAR:
+`mvn compile assembly:single`
+With default configuration, the file will be `./target/tbp-0.1-jar-with-dependencies.jar`
+
 Start the game:
 `$ mvn compile exec:java`
 
