@@ -5,12 +5,27 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 public class ArrayListMap implements Map {
     ArrayList<ArrayList<Integer>> tiles;
+
+    public static ArrayListMap load_from_stream(InputStream stream) {
+        try (var reader = new BufferedReader(new InputStreamReader(stream))) {
+            return new ArrayListMap(reader.lines().map(line -> {
+                if(line.length() == 0)
+                    return new ArrayList<Integer>();
+                return Arrays.stream(line.split(",")).map(Integer::parseInt)
+                        .collect(Collectors.toCollection(ArrayList::new));
+            }).collect(Collectors.toCollection(ArrayList::new)));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     public static ArrayListMap load_from_file(File file) {
         try (var reader = new BufferedReader(new FileReader(file))) {

@@ -75,6 +75,6 @@ public class Player implements Layer {
     }
 
     private void initProgram() {
-        prog = Util.createTexturedProgramFromFile(Paths.get("res/layers/player.vert"));
+        prog = Util.createTexturedProgramFromRes("/layers/player.vert");
     }
 }

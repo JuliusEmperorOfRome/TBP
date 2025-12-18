@@ -79,7 +79,7 @@ public class Tiles implements Layer {
     }
 
     private void initProgram() {
-        prog = Util.createTexturedProgramFromFile(Paths.get("res/layers/tiles.vert"));
+        prog = Util.createTexturedProgramFromRes("/layers/tiles.vert");
     }
 
     public void teardown() {

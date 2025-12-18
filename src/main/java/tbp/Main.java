@@ -10,11 +10,11 @@ import tbp.game.Game;
 
 public class Main implements Renderer.RenderTarget {
     private static final String[] LEVELS = {
-            "res/level1.map",
-            "res/level2.map",
-            "res/level3.map",
-            "res/level4.map",
-            "res/level5.map",
+            "/level1.map",
+            "/level2.map",
+            "/level3.map",
+            "/level4.map",
+            "/level5.map",
     };
     private static final String USAGE = """
             Argumens:
@@ -69,7 +69,7 @@ public class Main implements Renderer.RenderTarget {
 
     public Renderer.Layer[] createLayers() {
         for (String level : LEVELS) {
-            ArrayMap map = ArrayListMap.load_from_file(Paths.get(level).toFile()).toArrayMap();
+            ArrayMap map = ArrayListMap.load_from_stream(getClass().getResourceAsStream(level)).toArrayMap();
             renderer.run(new Game(renderer, map));
         }
         return new Renderer.Layer[] {};

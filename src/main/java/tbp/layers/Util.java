@@ -3,6 +3,7 @@ package tbp.layers;
 import static org.lwjgl.opengl.GL33.*;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -52,9 +53,11 @@ public class Util {
         return prog;
     }
 
-    public static int createTexturedProgramFromFile(Path path) {
+    public static int createTexturedProgramFromRes(String path) {
         try {
-            return createProgram(Files.readString(path), TEXTURED_FRAGMENT_SHADER);
+            return createProgram(
+                    new String(Util.class.getResourceAsStream(path).readAllBytes(), StandardCharsets.UTF_8),
+                    TEXTURED_FRAGMENT_SHADER);
         } catch (IOException e) {
             throw new RuntimeException("Couldn't load shaders", e);
         }
